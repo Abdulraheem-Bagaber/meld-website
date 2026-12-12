@@ -48,6 +48,7 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
     });
 
     test("choosing a service fills in the form", async ({ page }) => {
+      await page.waitForLoadState("networkidle");
       for (const service of t.services.items) {
         await page.getByRole("link", { name: service.name, exact: true }).click();
         await expect(page).toHaveURL(/#contact$/);
@@ -73,6 +74,40 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
       // A visitor's own choice stays.
       await page.waitForTimeout(1500);
       await expect(before).toHaveAttribute("aria-pressed", "true");
+    });
+
+    test("the line carries each request through to a checked reply", async ({ page }) => {
+      const why = page.locator("#why");
+      for (const item of t.why.demo.scenarios) {
+        const request = why.getByRole("button", { name: item.request, exact: true });
+        await request.click();
+        await expect(request).toHaveAttribute("aria-pressed", "true");
+        await expect(why.getByText(t.why.demo.waiting)).toBeVisible();
+        await expect(why.getByText(item.reply)).toBeVisible();
+        await expect(why.getByText(item.after, { exact: true })).toBeVisible();
+      }
+      await expect(why.getByText(t.why.demo.label)).toBeVisible();
+    });
+
+    test("cutting the line holds the reply until the work is repaired and checked", async ({ page }) => {
+      const why = page.locator("#why");
+      const status = why.getByRole("status");
+      const { reply } = t.why.demo.scenarios[0];
+      const cut = why.getByRole("button", { name: t.why.demo.cut });
+      await cut.focus();
+      await page.keyboard.press("Enter");
+      await expect(status).toHaveText(t.why.demo.messages.caught);
+      await expect(why.getByText(reply)).toHaveCount(0);
+      await expect(status).toHaveText(t.why.demo.messages.fixing);
+      await expect(why.getByText(reply)).toBeVisible();
+      await expect(status).toHaveText(t.why.demo.messages.done);
+      // Choosing something else halfway starts cleanly.
+      await cut.click();
+      await page.waitForTimeout(600);
+      await why.getByRole("button", { name: t.why.demo.scenarios[1].request, exact: true }).click();
+      await expect(why.getByText(t.why.demo.scenarios[1].reply)).toBeVisible();
+      await page.waitForTimeout(2500);
+      await expect(status).toHaveText(t.why.demo.messages.done);
     });
 
     test("questions open from the keyboard", async ({ page }) => {
@@ -121,7 +156,7 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
 test("reduced motion shows finished states from the start", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
-  await expect(page.getByText(en.hero.reply)).toHaveCSS("opacity", "1");
+  await expect(page.locator(".mosaic").getByText(en.hero.reply)).toHaveCSS("opacity", "1");
   await expect(page.getByRole("button", { name: en.solutions.after, exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
