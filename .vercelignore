@@ -1,0 +1,13 @@
+# Never upload source documents, local settings or test output.
+*.pdf
+*.docx
+WhatsApp*
+*WhatsApp*
+/docs/private
+.env*
+.claude
+/tests
+/test-results
+/playwright-report
+PRODUCT.md
+DESIGN.md
