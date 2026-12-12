@@ -1,22 +1,23 @@
-# Design: Nuqta
+# Design
+
+Fewer sections, fewer words, stronger visuals, clearer value.
 
 ## The idea
 
-Arabic dots were added so one word could not be mistaken for another. Here the dot means **verified**.
+نسق means order. Every picture shows everyday work falling into order along **one line**. The **dot**, borrowed from Arabic letters, marks what is finished.
 
-- Hollow dot: claimed, or not chosen yet
-- Filled dot: verified, or chosen
-- Cross at the same angle: failed
+- Hollow dot: open, or not chosen
+- Filled dot: done, or chosen
+- Cross: did not happen
 
-Everything else is one continuous line of constant weight, like square Kufic lettering. The hero draws the word نسق as a working diagram: the request enters at ن, the three teeth of س act in three systems, the loop of ق checks the result, and its two dots confirm it.
+Pictures are flat, bold and made of things a business owner recognises: a customer, a message, a calendar, a parcel, a sheet of paper. If a picture needs a label to be understood, redraw it.
 
-### Directions considered
+### The two memorable moments
 
-| Direction | Idea | Why not |
-| --- | --- | --- |
-| **Nuqta** (chosen) | Lettering as a system diagram, dot as proof | It carries the name, the region and the quality-assurance argument in one shape |
-| Switch room | A dark operations panel with live routes | Close to the expected look for an AI company, and it suggests a platform |
-| Falaj | Water channels that branch and distribute | Handsome, but says nothing about checking results |
+1. **Hero mosaic** (`mosaic.tsx`). A customer's message travels one line through ق to the calendar and comes back as "Done". It plays once, in CSS.
+2. **Before and after** (`solutions.tsx`, `solution-art.tsx`). The same objects go from a tangle to a straight line. It settles once when first seen, then the visitor can switch.
+
+Nothing else on the page performs. Keep it at two.
 
 ## Colour
 
@@ -25,47 +26,35 @@ Tokens live in `src/app/globals.css`.
 | Token | Value | Use |
 | --- | --- | --- |
 | `plaster` | `#EFF3F2` | Page ground |
-| `chalk` | `#FBFDFC` | Raised ground, form fields |
-| `oud` | `#231A17` | Text, lines, dark sections |
-| `stone` | `#5B514C` | Secondary text on light |
-| `sand` | `#C9BEB5` | Secondary text on dark |
-| `firuz` | `#17B3AD` | Dots, the main action, one full section. Never small text on light |
-| `firuz-bright` | `#3FCFC8` | Accent text and dots on dark |
-| `firuz-deep` | `#00615F` | Accent text on light |
-| `firuz-pale` | `#CBE9E6` | Quiet coloured ground |
-| `lac`, `lac-bright` | `#A83526`, `#FF9A84` | Failure and errors only |
+| `chalk` | `#FBFDFC` | Services ground, fields, paper |
+| `oud` | `#231A17` | Text, the line, the dark section |
+| `stone`, `sand` | `#5B514C`, `#C9BEB5` | Secondary text on light, on dark |
+| `firuz` | `#17B3AD` | Work done by AI, the main action, the contact section |
+| `firuz-bright`, `firuz-deep`, `firuz-pale` | `#3FCFC8`, `#00615F`, `#CBE9E6` | Accent on dark, accent text on light, quiet ground |
+| `zafaran` | `#F0B34A` | People and their requests. Pictures only, never text or buttons |
+| `lac`, `lac-bright` | `#A83526`, `#FF9A84` | Errors and "did not happen" only |
 
-Colour never carries meaning alone: shape or words say it too.
+The pair tells the story: saffron asks, turquoise answers. Never place `firuz` text on a light ground.
 
 ## Type
 
-- **Commissioner**, flare axes at 100, for headings. The flare echoes a cut pen.
-- **Commissioner**, unflared, for text.
-- **Zain** for all Arabic. Latin inside Arabic text stays in Commissioner.
+- **Commissioner**, flared, for English headings. The same family, unflared, for text.
+- **Zain** for Arabic, set larger with more leading and no letter spacing.
 
-Arabic runs about 12% larger with more leading. It never gets letter spacing. Classes: `type-display`, `type-title`, `type-heading`, `type-lead`, `type-strong`, `type-small`.
+Roles: `type-display`, `type-title`, `type-heading`, `type-lead`, `type-strong`, `type-small`. The hero title is stored one sentence per line, so each thought keeps its own line.
 
-## Shape
+## Shape and layout
 
-- Stroke ends are cut at 30 degrees, the angle of the dot.
-- Corners are 3px on controls and square elsewhere. No shadows, gradients or glass.
-- Dark and turquoise sections meet the page with a toothed edge (`TeethEdge`).
-- Geometry comes from `nuqta()`, `tooth()` and `ring()` in `src/config/logo.ts`. Draw new art with those.
+- Corners: 8px on controls, 10 to 14px on panels, square on mosaic tiles. No shadows, gradients or glass.
+- `.shell` sets page width and `.section-y` the rhythm. The hero picture and the before-and-after band run to the screen edge.
+- Ground colours mark the sections: plaster, pale turquoise, chalk, oud, plaster, turquoise.
+- `TeethEdge`, from the teeth of س, appears once, above the dark section.
+- No labels above headings, no capitals, no card grids.
+
+## Arabic
+
+The page mirrors and so do the pictures, through coordinates rather than a flip, so letters, dots and clocks stay correct. The hero uses ق in its joined form because it looks the same from both sides.
 
 ## Motion
 
-- One choreographed moment, the hero, plays once and has a Replay control.
-- The quality check plays as a sequence because the order is the argument.
-- Everything else is a state change under 300ms, easing out.
-- With reduced motion, finished states appear at once and replay controls go away.
-
-## Layout
-
-- `.shell` sets page width, `.section-y` the vertical rhythm.
-- Each section has its own layout because each makes a different kind of point. Repeated card grids are out.
-- The page mirrors in Arabic. The word نسق does not: it reads right to left in both languages.
-- No small label above headings, and no text in capitals.
-
-## Components
-
-`Nuqta`, `Wordmark`, `TeethEdge`, `ButtonLink` (primary, dark, quiet), `LanguageLink`, `RevealItem`, `ServiceArt`. Tab lists share `useRoving`, which follows reading direction.
+State changes stay under 300ms, except the pieces falling into order (700ms). With reduced motion, finished states show at once.

@@ -3,8 +3,6 @@ import { ar } from "../src/content/ar";
 import { en } from "../src/content/en";
 
 for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
-  const forward = locale === "ar" ? "ArrowLeft" : "ArrowRight";
-
   test.describe(locale, () => {
     test.beforeEach(async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
@@ -13,7 +11,7 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
 
     test("main navigation reaches every section, clear of the sticky header", async ({ page }) => {
       const nav = page.getByRole("banner").getByRole("navigation");
-      for (const key of ["services", "solutions", "process", "qa", "faq", "contact"] as const) {
+      for (const key of ["solutions", "services", "why", "process"] as const) {
         await nav.getByRole("link", { name: t.nav[key], exact: true }).click();
         await expect(page).toHaveURL(new RegExp(`#${key}$`));
         await expect
@@ -50,56 +48,31 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
     });
 
     test("choosing a service fills in the form", async ({ page }) => {
-      const service = t.services.items[3];
-      await page.locator(`#service-${service.id}`).click();
-      await expect(page.locator(`#service-${service.id}`)).toHaveAttribute("aria-expanded", "true");
-      await page.locator(`#service-panel-${service.id}`).getByRole("link", { name: t.services.cta }).click();
-      await expect(page.getByLabel(t.contact.form.service)).toHaveValue(service.id);
+      for (const service of t.services.items) {
+        await page.getByRole("link", { name: service.name, exact: true }).click();
+        await expect(page).toHaveURL(/#contact$/);
+        await expect(page.getByLabel(t.contact.form.service)).toHaveValue(service.id);
+      }
+      await page.locator("#services").getByRole("link", { name: t.nav.cta }).click();
+      await expect(page.getByLabel(t.contact.form.service)).toHaveValue("unsure");
     });
 
-    test("the quality check tells three different stories", async ({ page }) => {
-      const status = page.locator("#qa-panel").getByRole("status");
-      await page.locator("#qa").scrollIntoViewIfNeeded();
-      await page.locator("#qa-tab-" + t.qa.scenarios[0].id).focus();
-      for (const [i, scenario] of t.qa.scenarios.entries()) {
-        if (i > 0) await page.keyboard.press(forward);
-        const tab = page.locator(`#qa-tab-${scenario.id}`);
-        await expect(tab).toBeFocused();
-        await expect(tab).toHaveAttribute("aria-selected", "true");
-        await expect(status.getByText(scenario.verdict)).toBeVisible();
-        await expect(status.locator("[aria-hidden=false]")).toHaveCSS("opacity", "1", { timeout: 9000 });
+    test("the work falls into order on its own, and the switch compares", async ({ page }) => {
+      const before = page.getByRole("button", { name: t.solutions.before, exact: true });
+      const after = page.getByRole("button", { name: t.solutions.after, exact: true });
+      await expect(before).toHaveAttribute("aria-pressed", "true");
+      await page.locator("#solutions ul").scrollIntoViewIfNeeded();
+      await page.mouse.wheel(0, 300);
+      await expect(after).toHaveAttribute("aria-pressed", "true");
+      for (const item of t.solutions.items) await expect(page.getByText(item.after)).toBeVisible();
+      await before.click();
+      for (const item of t.solutions.items) {
+        await expect(page.getByText(item.before)).toBeVisible();
+        await expect(page.getByText(item.after)).toBeHidden();
       }
-      await expect(page.getByText(t.qa.disclaimer)).toBeVisible();
-    });
-
-    test("department tabs follow the arrow keys in reading direction", async ({ page }) => {
-      const tabs = page.getByRole("tablist", { name: t.solutions.tablist }).getByRole("tab");
-      await tabs.first().click();
-      for (let i = 1; i < t.solutions.departments.length; i++) {
-        await page.keyboard.press(forward);
-        await expect(tabs.nth(i)).toBeFocused();
-        await expect(page.getByText(t.solutions.departments[i].benefit)).toBeVisible();
-      }
-      await page.keyboard.press("Home");
-      await expect(tabs.first()).toBeFocused();
-      await page.keyboard.press("End");
-      await expect(tabs.last()).toBeFocused();
-    });
-
-    test("every integration explains itself", async ({ page }) => {
-      for (const system of t.integrations.systems) {
-        const button = page.getByRole("button", { name: system.name, exact: true });
-        await button.click();
-        await expect(button).toHaveAttribute("aria-pressed", "true");
-        await expect(page.getByRole("status").filter({ hasText: system.text })).toBeVisible();
-      }
-    });
-
-    test("process scopes mark the stages they cover", async ({ page }) => {
-      for (const scope of t.process.scopes) {
-        await page.getByRole("button", { name: scope.name, exact: true }).click();
-        await expect(page.locator("#process h3", { hasText: `(${t.process.included})` })).toHaveCount(scope.stages.length);
-      }
+      // A visitor's own choice stays.
+      await page.waitForTimeout(1500);
+      await expect(before).toHaveAttribute("aria-pressed", "true");
     });
 
     test("questions open from the keyboard", async ({ page }) => {
@@ -145,23 +118,32 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
   });
 }
 
-test("reduced motion shows finished states and no replay", async ({ page }) => {
+test("reduced motion shows finished states from the start", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
-  await expect(page.getByRole("button", { name: en.hero.diagram.replay })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: en.qa.replay })).toHaveCount(0);
-  await expect(page.locator("#qa-panel").getByRole("status").locator("[aria-hidden=false]")).toHaveCSS("opacity", "1");
+  await expect(page.getByText(en.hero.reply)).toHaveCSS("opacity", "1");
+  await expect(page.getByRole("button", { name: en.solutions.after, exact: true })).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
 test("the page is complete without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/en");
-  for (const { level } of [{ level: 1 }, { level: 2 }]) {
-    for (const heading of await page.getByRole("heading", { level }).all()) await expect(heading).toHaveCSS("opacity", "1");
+  for (const level of [1, 2]) {
+    for (const heading of await page.getByRole("heading", { level }).all()) await expect(heading).toBeVisible();
   }
-  await expect(page.getByText(en.qa.scenarios[0].verdict)).toBeVisible();
+  for (const item of en.solutions.items) await expect(page.getByText(item.after)).toBeVisible();
   await context.close();
+});
+
+test("the page stays short", async () => {
+  const words = (value: unknown): number =>
+    typeof value === "string" ? value.split(/\s+/).length : value && typeof value === "object" ? Object.values(value).reduce((sum: number, v) => sum + words(v), 0) : 0;
+  for (const t of [en, ar]) {
+    const { title, lead, nextTitle, next } = t.contact;
+    expect(words([t.hero, t.solutions, t.services, t.why, t.process, title, lead, nextTitle, next])).toBeLessThan(550);
+  }
 });
 
 test("the root address follows the browser's language", async ({ request }) => {

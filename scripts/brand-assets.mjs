@@ -1,19 +1,16 @@
 /**
- * Regenerates every raster and vector brand asset from src/config.
+ * Regenerates the icons from src/config, and the social images from the real
+ * hero, so they never drift apart.
  *
  *   npx playwright install chromium   (once)
+ *   npm run dev                       (in another terminal)
  *   npm run brand:assets
- *
- * Chromium draws the images because Arabic needs real text shaping, which
- * next/og (satori) does not do.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { brand } from "../src/config/brand.ts";
-import { mark, wordmarkArabic, wordmarkLatin } from "../src/config/logo.ts";
-import { ar } from "../src/content/ar.ts";
-import { en } from "../src/content/en.ts";
+import { mark } from "../src/config/logo.ts";
 
 const root = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const { plaster, oud, firuz } = brand.colors;
@@ -23,9 +20,6 @@ const shape = (s, line, dots) =>
   `<g fill="${line}">${s.fills.map((d) => `<path d="${d}"/>`).join("")}</g>` +
   `<g fill="${dots}">${s.dots.map((d) => `<path d="${d}"/>`).join("")}</g>`;
 
-const svg = (s, line, dots, attrs = "") =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s.viewBox}" ${attrs}>${shape(s, line, dots)}</svg>`;
-
 /** The mark on a dark tile, so it reads on light and dark browser chrome alike. */
 const tile = (box, radius) => {
   const [x, y, size] = box;
@@ -34,23 +28,6 @@ const tile = (box, radius) => {
 
 const favicon = tile([-29, -8, 252], 36);
 const appIcon = tile([-73, -52, 340], 0);
-
-const font = async (file) => `data:font/woff2;base64,${(await readFile(root(file))).toString("base64")}`;
-
-const ogPage = async (locale, t) => {
-  const rtl = locale === "ar";
-  return `<!doctype html><html lang="${locale}" dir="${rtl ? "rtl" : "ltr"}"><meta charset="utf-8"><style>
-    @font-face{font-family:Flare;font-weight:400 700;src:url(${await font("src/fonts/commissioner-flare.woff2")})}
-    @font-face{font-family:Zain;font-weight:700;src:url(${await font("public/fonts/zain-bold-v1.woff2")})}
-    *{margin:0;box-sizing:border-box}
-    body{width:1200px;height:630px;background:${plaster};color:${oud};padding:64px;display:flex;flex-direction:column;justify-content:space-between}
-    header{display:flex;justify-content:space-between;align-items:flex-start;gap:56px}
-    h1{font:${rtl ? "700 84px/1.22 Zain" : "600 76px/1.06 Flare"};letter-spacing:${rtl ? "0" : "-.022em"};max-width:${rtl ? "820px" : "800px"};text-wrap:balance}
-    .name{height:54px;flex:none;margin-top:12px}
-    .word{width:100%;display:block;height:auto}
-  </style><body><header><h1>${t.hero.title}</h1>${rtl ? "" : svg(wordmarkLatin, oud, firuz, 'class="name"')}</header>
-  ${svg({ ...wordmarkArabic, viewBox: "156 8 1186 428" }, oud, firuz, 'class="word" style="width:760px;align-self:flex-end"')}</body></html>`;
-};
 
 /** A one-image .ico that wraps a PNG. */
 const ico = (png, size) => {
@@ -86,8 +63,22 @@ await writeFile(root("public/icon-48.png"), small);
 await writeFile(root("public/favicon.ico"), ico(small, 48));
 await writeFile(root("public/icon-512.png"), await raster(appIcon, 512));
 await writeFile(root("public/apple-icon.png"), await raster(appIcon, 180));
-for (const [locale, t] of [["en", en], ["ar", ar]]) {
-  await writeFile(root(`public/og/${locale}.png`), await shoot(await ogPage(locale, t), 1200, 630));
+const site = process.env.SITE ?? "http://localhost:3000";
+for (const locale of ["en", "ar"]) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce" });
+  await page.goto(`${site}/${locale}`, { waitUntil: "networkidle" }).catch(() => {
+    throw new Error(`The site must be running at ${site} to draw the social images. Start it with "npm run dev".`);
+  });
+  await page.addStyleTag({
+    content: `header, nextjs-portal { display: none !important }
+      .hero { height: 630px; grid-template-columns: 1fr 630px !important }
+      .hero-text { padding-inline: 56px 24px !important }
+      .hero-text > div { display: none }
+      .hero h1 { font-size: 62px }
+      .hero-text p { font-size: 24px }`,
+  });
+  await writeFile(root(`public/og/${locale}.png`), await page.screenshot());
+  await page.close();
 }
 
 await browser.close();

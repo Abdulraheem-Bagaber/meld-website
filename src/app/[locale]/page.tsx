@@ -4,11 +4,7 @@ import { Faq } from "@/components/sections/faq";
 import { Footer } from "@/components/sections/footer";
 import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
-import { Integrations } from "@/components/sections/integrations";
-import { Managed } from "@/components/sections/managed";
-import { Problem } from "@/components/sections/problem";
 import { Process } from "@/components/sections/process";
-import { Qa } from "@/components/sections/qa";
 import { Services } from "@/components/sections/services";
 import { Solutions } from "@/components/sections/solutions";
 import { Why } from "@/components/sections/why";
@@ -40,7 +36,7 @@ function structuredData(t: Dictionary, locale: Locale) {
       ...t.services.items.map((item) => ({
         "@type": "Service",
         name: item.name,
-        description: item.body,
+        description: item.text,
         provider: { "@id": `${siteUrl}/#organization` },
       })),
     ],
@@ -63,14 +59,10 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
       <Header nav={t.nav} a11y={t.a11y} locale={locale} brandName={brand.name[locale]} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero t={t} locale={locale} />
-        <Problem t={t.problem} />
-        <Services t={t.services} />
-        <Qa t={t.qa} />
-        <Solutions t={t.solutions} industries={t.industries} />
-        <Integrations t={t.integrations} />
-        <Process t={t.process} />
+        <Solutions t={t.solutions} locale={locale} />
+        <Services t={t.services} cta={t.nav.cta} />
         <Why t={t.why} />
-        <Managed t={t.managed} />
+        <Process t={t.process} />
         <Faq t={t.faq} />
         <Contact t={t.contact} services={t.services.items} locale={locale} />
       </main>

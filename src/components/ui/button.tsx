@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { Nuqta } from "@/components/brand/nuqta";
 
 const base =
-  "btn dot-trigger inline-flex min-h-12 items-center justify-center gap-3 rounded-[3px] px-6 py-3 type-strong text-center leading-tight";
+  "btn dot-trigger inline-flex min-h-12 items-center justify-center gap-3 rounded-[8px] px-6 py-3 type-strong text-center leading-tight";
 
 const variants = {
   primary: "bg-firuz text-oud hover:bg-firuz-bright",

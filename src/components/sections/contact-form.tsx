@@ -19,7 +19,7 @@ type Status = "idle" | "sending" | "sent" | "unconfigured" | "rate" | "generic";
 const empty: Inquiry = { name: "", company: "", email: "", service: "", message: "" };
 
 const control =
-  "w-full rounded-[3px] border bg-chalk px-4 text-[1.0625rem] text-oud transition-colors duration-150 hover:border-oud aria-invalid:border-lac rtl:text-[1.1875rem]";
+  "w-full rounded-[8px] border bg-chalk px-4 text-[1.0625rem] text-oud transition-colors duration-150 hover:border-oud aria-invalid:border-lac rtl:text-[1.1875rem]";
 
 const id = (field: InquiryField) => `inquiry-${field}`;
 

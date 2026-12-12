@@ -1,6 +1,6 @@
 # Nasaq website
 
-A bilingual (English and Arabic) landing page for an AI agent services company. Next.js App Router, TypeScript, Tailwind CSS and Motion. "Nasaq / نسق" is a provisional name.
+A bilingual (English and Arabic) landing page for an AI agent services company. Next.js App Router, TypeScript and Tailwind CSS. "Nasaq / نسق" is a provisional name.
 
 - [PRODUCT.md](PRODUCT.md): audience, message, and what the page may claim
 - [DESIGN.md](DESIGN.md): the visual system and the reasons behind it
@@ -23,7 +23,7 @@ Open http://localhost:3000. The bare address sends visitors to `/ar` or `/en` ac
 | `npm run build` then `npm start` | Production build, then serve it |
 | `npm run lint`, `npm run typecheck` | Static checks |
 | `npm test` | Browser tests against the production build. Run `npm run build` first |
-| `npm run brand:assets` | Regenerate icons and social images |
+| `npm run brand:assets` | Regenerate icons and social images. Needs `npm run dev` running |
 
 Tests and brand assets use Playwright's browser. Install it once with `npx playwright install chromium`.
 
@@ -43,9 +43,9 @@ Contact details, social links and legal pages start empty, and the page hides wh
 ### Changing the brand
 
 1. Edit `src/config/brand.ts` and `src/config/logo.ts`.
-2. Replace the name in `src/content/*.ts`. It appears in `meta`, the hero diagram and the footer.
-3. Run `npm run brand:assets`.
-4. Redraw the hero. It spells the word نسق, so a different name needs a different drawing (`src/components/sections/word-diagram.tsx`).
+2. Replace the name in `src/content/*.ts`. It appears in `meta`, the hero and the navigation.
+3. With `npm run dev` running, run `npm run brand:assets`.
+4. Check two drawings that use the letter ق from نسق: the middle tile of the hero (`src/components/sections/mosaic.tsx`) and the four steps (`process.tsx`).
 
 ## Connect the contact form
 

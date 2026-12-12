@@ -60,13 +60,14 @@
   --color-firuz-bright: #3fcfc8; /* verified on oud, hover */
   --color-firuz-deep: #00615f; /* links and small accents on plaster */
   --color-firuz-pale: #cbe9e6; /* tint */
+  --color-zafaran: #f0b34a; /* people and their requests, in pictures */
   --color-lac: #a83526; /* failed, on plaster */
   --color-lac-bright: #ff9a84; /* failed, on oud */
 
   --font-display: "Zain", "Zain Fallback", var(--font-flare), ui-sans-serif, sans-serif;
   --font-sans: "Zain", "Zain Fallback", var(--font-text), ui-sans-serif, sans-serif;
 
-  --text-display: clamp(2.6rem, 1.2rem + 5.1vw, 5.5rem);
+  --text-display: clamp(2.625rem, 1.55rem + 3.2vw, 5.25rem);
   --text-title: clamp(2rem, 1.2rem + 2.9vw, 3.75rem);
   --text-heading: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
@@ -299,16 +300,134 @@
   stroke-dashoffset: 0;
 }
 
-/* Skip layout for sections far below the first screen. Arabic shaping makes
-   that work expensive on phones. Following any in-page link sets :target, which
-   turns this off so the jump lands exactly. */
-html:not(:has(:target)) main > section:nth-of-type(n + 3) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1800px;
+/* ------------------------------------------------------------------ */
+/* Hero: text inside the page margin, picture out to the screen edge    */
+/* ------------------------------------------------------------------ */
+.hero-text {
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
 
-  @media (min-width: 64rem) {
-    contain-intrinsic-size: auto 1100px;
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(30rem, min(50vw, 100svh - 4.5rem), 54rem);
   }
+
+  .hero-text {
+    padding-inline-start: max(clamp(1.25rem, 4.5vw, 4rem), (100vw - 90rem) / 2 + 4rem);
+    padding-inline-end: clamp(2rem, 3vw, 4rem);
+  }
+}
+
+.bubble {
+  position: absolute;
+  padding: 0.7em 0.95em;
+  border-start-start-radius: 1.15em;
+  border-start-end-radius: 1.15em;
+  border-end-start-radius: 1.15em;
+  border-end-end-radius: 1.15em;
+  font-size: clamp(0.8125rem, 3.9cqw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  text-wrap: balance;
+
+  &:lang(ar) {
+    font-size: clamp(0.9375rem, 4.6cqw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+}
+
+.bubble.rounded-es-none {
+  border-end-start-radius: 0;
+}
+
+.bubble.rounded-se-none {
+  border-start-end-radius: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mosaic .pop {
+    animation: pop 420ms var(--ease-out) var(--at) backwards;
+  }
+
+  .mosaic .signal {
+    stroke-dasharray: 1;
+    animation: signal 2200ms var(--ease-in-out) var(--at) backwards;
+  }
+
+  .mosaic .settle {
+    animation: settle 300ms var(--ease-out) var(--at) backwards;
+  }
+
+  .mosaic .visit {
+    animation: visit 600ms var(--ease-in-out) var(--at) backwards;
+  }
+
+  .mosaic .clock-minute {
+    animation: clock 2600ms var(--ease-in-out) 500ms backwards;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+}
+
+@keyframes signal {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    fill-opacity: 0;
+  }
+}
+
+@keyframes visit {
+  from {
+    transform: translate(var(--from));
+  }
+}
+
+@keyframes clock {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Before and after: pieces slide into line                             */
+/* ------------------------------------------------------------------ */
+.piece {
+  transition:
+    transform 700ms var(--ease-in-out),
+    opacity 300ms ease,
+    fill 400ms ease;
+}
+
+.piece path {
+  transition:
+    fill 400ms ease,
+    stroke 400ms ease,
+    opacity 300ms ease;
+}
+
+.crossfade {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms ease,
+    visibility 0s 150ms;
+}
+
+.crossfade[data-shown="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms ease 200ms;
 }
 
 /* Panels swapped by a control */
@@ -342,21 +461,6 @@ html:not(:has(:target)) main > section:nth-of-type(n + 3) {
   }
 }
 
-/* Problem section: the gap in each line closes when it scrolls into view */
-.gap-fill {
-  transform: scaleX(0);
-  transition: transform 600ms var(--ease-out) 120ms;
-}
-
-[data-inview="true"] .gap-fill {
-  transform: scaleX(1);
-}
-
-[data-inview="true"] .gap-dot path {
-  fill-opacity: 1;
-  transition-delay: 520ms;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -367,7 +471,9 @@ html:not(:has(:target)) main > section:nth-of-type(n + 3) {
   }
 
   .trace,
-  .gap-fill,
+  .piece,
+  .piece path,
+  .crossfade,
   .btn,
   .faq-item::details-content {
     transition-duration: 1ms;
@@ -423,66 +529,3 @@ html:not(:has(:target)) main > section:nth-of-type(n + 3) {
   }
 }
 
-/* Selected department tab: top edge cut at the pen angle */
-@media (min-width: 40rem) {
-  .pen-tab {
-    clip-path: polygon(0 0, 100% 0.6rem, 100% 100%, 0 100%);
-  }
-}
-
-.pen-tab:focus-visible {
-  outline-offset: -5px;
-  outline-color: var(--color-firuz-bright);
-}
-
-/* Integration teeth. Horizontal on small screens, vertical on large ones. */
-.tooth {
-  position: relative;
-  flex: none;
-  width: 2.75rem;
-  height: 0.875rem;
-  background: var(--color-oud);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
-}
-
-.tooth:dir(rtl) {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0.5rem 100%);
-}
-
-.tooth-signal {
-  position: absolute;
-  inset: 0;
-  background: var(--color-firuz);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 320ms var(--ease-out);
-}
-
-.tooth-signal:dir(rtl) {
-  transform-origin: right;
-}
-
-[aria-pressed="true"] .tooth-signal {
-  transform: none;
-}
-
-@media (min-width: 64rem) {
-  .tooth {
-    width: 1.375rem;
-    height: var(--tooth);
-    clip-path: polygon(0 0, 100% 0.8rem, 100% 100%, 0 100%) !important;
-  }
-
-  .tooth-down {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 0.8rem)) !important;
-  }
-
-  .tooth-signal {
-    transform: scaleY(0);
-    transform-origin: bottom !important;
-  }
-
-  .tooth-down .tooth-signal {
-    transform-origin: top !important;
-  }
-}

@@ -19,15 +19,8 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
       await page.goto(`/${locale}`);
       expect(await audit(page)).toEqual([]);
 
-      for (const item of t.services.items) {
-        await page.locator(`#service-${item.id}`).click();
-        expect(await audit(page), item.name).toEqual([]);
-      }
-      for (const item of t.qa.scenarios) {
-        await page.locator(`#qa-tab-${item.id}`).click();
-        expect(await audit(page), item.name).toEqual([]);
-      }
-      await page.getByRole("button", { name: t.process.scopes[1].name }).click();
+      await page.getByRole("button", { name: t.solutions.before, exact: true }).click();
+      expect(await audit(page), "before").toEqual([]);
       for (const summary of await page.locator("summary").all()) await summary.click();
       await page.getByRole("button", { name: t.contact.form.submit }).click();
       await expect(page.getByRole("alert").filter({ hasText: t.contact.form.errors.summary })).toBeFocused();
