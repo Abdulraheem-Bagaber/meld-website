@@ -5,7 +5,7 @@ const oud = "var(--color-oud)";
 const firuz = "var(--color-firuz)";
 const zafaran = "var(--color-zafaran)";
 
-/** The letter ق being made: talked over, drawn, built, looked after. */
+/** The MELD mark being made: talked over, drawn, built, looked after. */
 function Stage({ step }: { step: number }) {
   const built = step >= 2;
   const dashes = built ? undefined : "13 10";
@@ -25,7 +25,6 @@ function Stage({ step }: { step: number }) {
               <path key={d} d={d} />
             ))}
           </g>
-          {built && <path d={mark.fills[0]} fill={oud} />}
           {mark.dots.map((d) => (
             <path key={d} d={d} fill={built ? firuz : "none"} stroke={built ? firuz : oud} strokeWidth={built ? 0 : 5} strokeDasharray={dashes} />
           ))}

@@ -4,7 +4,7 @@ Fewer sections, fewer words, stronger visuals, clearer value.
 
 ## The idea
 
-نسق means order. Every picture shows everyday work falling into order along **one line**. The **dot**, borrowed from Arabic letters, marks what is finished.
+Every picture shows everyday work falling into order along **one line**. The **dot**, borrowed from Arabic letters, marks what is finished.
 
 - Hollow dot: open, or not chosen
 - Filled dot: done, or chosen
@@ -14,7 +14,7 @@ Pictures are flat, bold and made of things a business owner recognises: a custom
 
 ### The three memorable moments
 
-1. **Hero mosaic** (`mosaic.tsx`). A customer's message travels one line through ق to the calendar and comes back as "Done". It plays once, in CSS.
+1. **Hero mosaic** (`mosaic.tsx`). A customer's message travels one line through the agent to the calendar and comes back as "Done". It plays once, in CSS.
 2. **Before and after** (`solutions.tsx`, `solution-art.tsx`). The same objects go from a tangle to a straight line. It settles once when first seen, then the visitor can switch.
 
 3. **The line you can cut** (`proof-line.tsx`). Visitors send a request through to a business system, then cut the line and watch the reply wait until the work is checked. Each moment is one entry in a list of frames, so the story can be changed without touching the drawing. It runs down the page on phones and across it from 1280px.
@@ -55,7 +55,7 @@ Roles: `type-display`, `type-title`, `type-heading`, `type-lead`, `type-strong`,
 
 ## Arabic
 
-The page mirrors and so do the pictures, through coordinates rather than a flip, so letters, dots and clocks stay correct. The hero uses ق in its joined form because it looks the same from both sides.
+The page mirrors and so do the pictures, through coordinates rather than a flip, so letters, dots and clocks stay correct. The agent is a ring with two dots because it looks the same from both sides.
 
 ## Motion
 

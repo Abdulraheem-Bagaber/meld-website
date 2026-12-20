@@ -21,7 +21,7 @@ export default function GlobalNotFound() {
             const t = getDictionary(locale).notFound;
             return (
               <section key={locale} lang={locale} dir={dirOf(locale)} className="font-sans">
-                <Wordmark locale={locale} className="h-14 w-auto" />
+                <Wordmark className="h-14 w-auto" />
                 <h1 className="type-heading mt-10">{t.title}</h1>
                 <p className="mt-2 text-stone">{t.text}</p>
                 <a href={`/${locale}`} className={buttonClass("dark", "mt-7")}>

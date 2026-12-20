@@ -1,6 +1,6 @@
-# Nasaq website
+# MELD website
 
-A bilingual (English and Arabic) landing page for an AI agent services company. Next.js App Router, TypeScript and Tailwind CSS. "Nasaq / نسق" is a provisional name.
+A bilingual (English and Arabic) landing page for an AI agent services company. Next.js App Router, TypeScript and Tailwind CSS.
 
 - [PRODUCT.md](PRODUCT.md): audience, message, and what the page may claim
 - [DESIGN.md](DESIGN.md): the visual system and the reasons behind it
@@ -45,7 +45,7 @@ Contact details, social links and legal pages start empty, and the page hides wh
 1. Edit `src/config/brand.ts` and `src/config/logo.ts`.
 2. Replace the name in `src/content/*.ts`. It appears in `meta`, the hero and the navigation.
 3. With `npm run dev` running, run `npm run brand:assets`.
-4. Check two drawings that use the letter ق from نسق: the middle tile of the hero (`src/components/sections/mosaic.tsx`) and the four steps (`process.tsx`).
+4. Check the four steps (`src/components/sections/process.tsx`), which draw the mark from `logo.ts`.
 
 ## Connect the contact form
 

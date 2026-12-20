@@ -99,7 +99,7 @@ export function ProofLine({ t }: { t: Why }) {
 
         <Wire on={reach >= 1} />
 
-        {/* The agent: ق in its joined form */}
+        {/* The agent: a ring and two dots */}
         <svg viewBox="0 0 120 132" className="proof-agent" data-busy={reach >= 1 && !replied} role="img" aria-label={demo.agent}>
           <path d={ring(60, 78, 36)} fill="none" stroke="currentColor" strokeWidth={22} />
           {[31, 89].map((x) => (

@@ -1,6 +1,6 @@
 # Product
 
-**What it is.** A bilingual landing page for Nasaq (نسق, "order"; a provisional name). Nasaq builds, connects and manages AI agents for businesses. It is a services company, not a platform.
+**What it is.** A bilingual landing page for MELD. MELD builds, connects and manages AI agents for businesses. It is a services company, not a platform.
 
 **Who visits.** Business owners, executives and operations managers in Saudi Arabia and the Middle East. Most are not technical. They want less repetitive work, better customer service and practical help.
 
@@ -10,7 +10,7 @@
 
 ## Rules
 
-- **Six sections:** hero, AI in action, services, why Nasaq, how it works, contact. A four-question FAQ sits before the form. Adding something means removing something.
+- **Six sections:** hero, AI in action, services, why MELD, how it works, contact. A four-question FAQ sits before the form. Adding something means removing something.
 - **Under 550 words** per language, not counting navigation, form labels and the FAQ. A test enforces this.
 - **Sell outcomes.** Say what the customer gains. Leave out how it is engineered: no CRM, API, prompt, regression or hallucination.
 - **One ask:** "Let's talk" / "خلّنا نتكلم". Use the same words everywhere.

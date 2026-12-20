@@ -57,8 +57,8 @@ const papers: Move[] = [
 ];
 
 /**
- * Each scene is one set of objects in two arrangements: a mess, and نسق,
- * which means order. Switching moves the same objects into line.
+ * Each scene is one set of objects in two arrangements: a mess, and
+ * order. Switching moves the same objects into line.
  */
 export function SolutionArt({ id, ordered, rtl }: { id: string; ordered: boolean; rtl: boolean }) {
   const place = (mess: Pose, order: Pose, i = 0): CSSProperties => {

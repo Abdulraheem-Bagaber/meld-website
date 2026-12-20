@@ -1,5 +1,4 @@
-import { wordmarkArabic, wordmarkLatin, type LogoShape } from "@/config/logo";
-import type { Locale } from "@/content";
+import { wordmark, type LogoShape } from "@/config/logo";
 
 type Props = {
   className?: string;
@@ -30,6 +29,6 @@ function Shape({ shape, className, dots = "var(--color-firuz)" }: Props & { shap
 }
 
 /** Decorative by default. Wrap it in a labelled link or heading. */
-export function Wordmark({ locale, ...props }: Props & { locale: Locale }) {
-  return <Shape shape={locale === "ar" ? wordmarkArabic : wordmarkLatin} {...props} />;
+export function Wordmark(props: Props) {
+  return <Shape shape={wordmark} {...props} />;
 }

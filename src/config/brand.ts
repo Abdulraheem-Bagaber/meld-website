@@ -1,7 +1,7 @@
 /**
  * Single source of truth for brand facts.
  *
- * "Nasaq" is a provisional name. To rebrand, change this file and `logo.ts`,
+ * To rebrand, change this file and `logo.ts`,
  * then run `npm run brand:assets` to regenerate the icons and social images.
  * See README, "Changing the brand".
  *
@@ -28,8 +28,8 @@ type Brand = {
 };
 
 export const brand: Brand = {
-  name: { en: "Nasaq", ar: "نسق" },
-  tagline: { en: "Intelligence, orchestrated.", ar: "ذكاءٌ على نسقٍ واحد." },
+  name: { en: "MELD", ar: "MELD" },
+  tagline: { en: "Intelligence, orchestrated.", ar: "ذكاءٌ متناغم." },
   copyrightYear: 2026,
   contact: { email: null, phone: null, location: null },
   social: [],

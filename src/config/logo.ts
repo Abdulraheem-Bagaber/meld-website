@@ -35,49 +35,31 @@ export type LogoShape = {
   dots: string[];
 };
 
-export const wordmarkLatin: LogoShape = {
-  viewBox: "26 0 876 304",
+/** A horizontal stroke whose end is cut at the pen angle. */
+const bar = (x1: number, x2: number, y: number, w: number) =>
+  `M${x1} ${y - w / 2}H${x2}L${(x2 - w * Math.tan(Math.PI / 6)).toFixed(1)} ${y + w / 2}H${x1}Z`;
+
+/** MELD. Its M is three teeth under one line, with two dots above. */
+export const wordmark: LogoShape = {
+  viewBox: "30 0 762 250",
   stroke: 36,
-  lines: [
-    "M48 148Q48 86 102 86Q156 86 156 148V244",
-    ring(272, 156, 70),
-    "M497 108Q478 86 447 86Q402 86 402 120Q402 151 447 156Q492 161 492 192Q492 226 447 226Q410 226 393 203",
-    ring(616, 156, 70),
-    ring(810, 156, 70),
-    "M880 150V246Q880 284 842 284H748",
-  ],
+  lines: ["M48 244V130Q48 98 80 98H216Q248 98 248 130V244", "M148 98V244", "M642 98H706A64 64 0 0 1 706 226H642Z"],
   fills: [
-    tooth(48, 62, 244, 36),
-    tooth(342, 62, 244, 36),
-    tooth(686, 62, 244, 36),
-    tooth(880, 62, 160, 36),
+    "M322 80H358V244H322Z",
+    bar(350, 444, 98, 36),
+    bar(350, 426, 162, 36),
+    bar(350, 444, 226, 36),
+    tooth(496, 80, 244, 36),
+    bar(488, 590, 226, 36),
   ],
-  dots: [nuqta(776, 30, 27), nuqta(844, 30, 27)],
+  dots: [nuqta(98, 32, 27), nuqta(198, 32, 27)],
 };
 
-export const wordmarkArabic: LogoShape = {
-  viewBox: "156 8 1186 428",
-  stroke: 44,
-  lines: [
-    "M1300 190V272Q1300 300 1272 300H520",
-    ring(450, 230, 70),
-    "M520 230V362Q520 412 470 412H230Q180 412 180 362V320",
-  ],
-  fills: [
-    tooth(1300, 112, 200, 44),
-    tooth(1010, 146, 300, 44),
-    tooth(880, 146, 300, 44),
-    tooth(750, 146, 300, 44),
-    tooth(180, 276, 330, 44),
-  ],
-  dots: [nuqta(1300, 46, 34), nuqta(406, 88, 34), nuqta(494, 88, 34)],
-};
-
-/** ق, which is also a Latin q. */
+/** The M on its own. */
 export const mark: LogoShape = {
   viewBox: "-20 0 236 236",
   stroke: 28,
-  lines: [ring(116, 120, 42), "M158 120V184Q158 214 128 214H66Q36 214 36 184V170"],
-  fills: [tooth(36, 146, 176, 28)],
-  dots: [nuqta(86, 32, 25), nuqta(146, 32, 25)],
+  lines: ["M36 220V114Q36 86 64 86H130Q158 86 158 114V220", "M97 86V220"],
+  fills: [],
+  dots: [nuqta(66, 34, 23), nuqta(128, 34, 23)],
 };

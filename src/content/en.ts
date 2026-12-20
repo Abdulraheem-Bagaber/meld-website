@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: "Nasaq | AI agents that take on everyday work",
-    description: "Nasaq builds, connects and manages AI agents that answer customers, book appointments and handle repetitive work inside the systems you already use.",
-    ogAlt: "Nasaq: less manual work, more intelligent business.",
+    title: "MELD | AI agents that take on everyday work",
+    description: "MELD builds, connects and manages AI agents that answer customers, book appointments and handle repetitive work inside the systems you already use.",
+    ogAlt: "MELD: less manual work, more intelligent business.",
   },
   a11y: {
     skip: "Skip to content",
@@ -16,14 +16,14 @@ export const en = {
   nav: {
     solutions: "AI in action",
     services: "Services",
-    why: "Why Nasaq",
+    why: "Why MELD",
     process: "How it works",
     cta: "Let’s talk",
   },
   hero: {
     /** One entry per line */
     title: ["Less manual work.", "More intelligent business."],
-    lead: "Nasaq builds, connects and manages AI agents that take everyday work off your team.",
+    lead: "MELD builds, connects and manages AI agents that take everyday work off your team.",
     secondary: "Explore solutions",
     picture: "A customer’s message travels along one line to an AI agent, which updates the calendar and replies that the visit is booked.",
     request: "Can I move my visit to Thursday?",

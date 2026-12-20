@@ -13,7 +13,7 @@ const at = (ms: number) => ({ "--at": `${ms}ms` }) as CSSProperties;
 
 /**
  * One customer message, carried along one line to a finished job. Nine tiles,
- * like a tiled wall. The middle tile is ق in its joined form, which looks the
+ * like a tiled wall. The middle tile is the agent: a ring and two dots. It looks the
  * same in both directions, so the picture can mirror without breaking it.
  *
  * The motion is CSS only and plays once. Without it the finished state shows.
@@ -61,7 +61,7 @@ export function Mosaic({ t, locale }: { t: Dictionary["hero"]; locale: Locale })
           style={{ ...at(2300), "--from": `${rtl ? 60 : -60}px, -33px` } as CSSProperties}
         />
 
-        {/* The line, and the ق it runs through */}
+        {/* The line, and the agent it runs through */}
         <path d={line} fill="none" stroke={oud} strokeWidth={26} />
         <path d={ring(300, 312, 48)} fill="none" stroke={oud} strokeWidth={26} />
         <path d={`M${x(500)} 400V460`} stroke={firuz} strokeWidth={26} />

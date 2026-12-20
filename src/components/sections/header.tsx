@@ -22,7 +22,7 @@ export function Header({ nav, a11y, locale, brandName }: { nav: Dictionary["nav"
     <header className="sticky top-0 z-40 bg-plaster">
       <div className="shell flex h-[4.5rem] items-center gap-6">
         <a href={`/${locale}`} aria-label={`${brandName}, ${a11y.home}`} className="-m-2 p-2">
-          <Wordmark locale={locale} className="h-8 w-auto sm:h-9" />
+          <Wordmark className="h-8 w-auto sm:h-9" />
         </a>
 
         <nav aria-label={a11y.mainNav} className="ms-auto hidden lg:block">
@@ -65,7 +65,7 @@ export function Header({ nav, a11y, locale, brandName }: { nav: Dictionary["nav"
       >
         <div className="shell flex min-h-full flex-col">
           <div className="flex h-[4.5rem] shrink-0 items-center justify-between">
-            <Wordmark locale={locale} className="h-9 w-auto" />
+            <Wordmark className="h-9 w-auto" />
             <button type="button" className="btn -me-2.5 grid size-11 place-items-center" aria-label={a11y.closeMenu} onClick={close}>
               <X size={28} strokeWidth={2} aria-hidden="true" />
             </button>
