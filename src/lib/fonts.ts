@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 
 /**
  * Commissioner (OFL) with its FLAR and VOLM axes fixed at 100, which gives the
- * strokes a pen-cut flare. Headlines only.
+ * strokes a slight flare. Headlines only.
  */
 export const flare = localFont({
   src: "../fonts/commissioner-flare.woff2",

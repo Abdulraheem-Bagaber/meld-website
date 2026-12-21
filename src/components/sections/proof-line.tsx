@@ -2,8 +2,8 @@
 
 import { Scissors } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Nuqta, type NuqtaState } from "@/components/brand/nuqta";
-import { nuqta, ring } from "@/config/logo";
+import { StatusDot, type DotState } from "@/components/brand/status-dot";
+import { dot, ring } from "@/config/logo";
 import type { Dictionary } from "@/content";
 import { useInViewOnce } from "@/lib/use-in-view";
 
@@ -73,13 +73,13 @@ export function ProofLine({ t }: { t: Why }) {
 
   const scenario = demo.scenarios[chosen];
   const { reach, check, severed = false, written = false } = frame;
-  const badge: NuqtaState = check === "failed" ? "failed" : check === "verified" ? "verified" : "claimed";
+  const badge: DotState = check === "failed" ? "failed" : check === "verified" ? "verified" : "claimed";
   const replied = reach === 4;
 
   return (
     <>
       <div ref={ref} className="proof" data-fresh={reach === 0}>
-        {/* Requests: three teeth on one spine, like س */}
+        {/* Requests: three branches joining one line */}
         <div role="group" aria-label={demo.pick} className="proof-requests" data-chosen={chosen}>
           {demo.scenarios.map((item, i) => (
             <button
@@ -99,12 +99,10 @@ export function ProofLine({ t }: { t: Why }) {
 
         <Wire on={reach >= 1} />
 
-        {/* The agent: a ring and two dots */}
+        {/* The agent: a ring with a dot at its centre */}
         <svg viewBox="0 0 120 132" className="proof-agent" data-busy={reach >= 1 && !replied} role="img" aria-label={demo.agent}>
           <path d={ring(60, 78, 36)} fill="none" stroke="currentColor" strokeWidth={22} />
-          {[31, 89].map((x) => (
-            <path key={x} d={nuqta(x, 17, 15)} fill="var(--color-firuz)" />
-          ))}
+          <path d={dot(60, 78, 17)} fill="var(--color-firuz)" />
         </svg>
 
         <div className="proof-gap" data-severed={severed} data-ready={replied}>
@@ -120,7 +118,7 @@ export function ProofLine({ t }: { t: Why }) {
         <div className="proof-system" data-check={check}>
           <p className="type-strong flex items-center justify-between gap-3 bg-sand px-4 py-3">
             {scenario.system}
-            <Nuqta
+            <StatusDot
               key={badge}
               size={24}
               state={badge}
@@ -162,7 +160,7 @@ export function ProofLine({ t }: { t: Why }) {
         {t.points.map((point, i) => (
           <li key={point.name} data-active={frame.point === i && !replied} data-done={replied}>
             <h3 className="type-heading flex items-center gap-3">
-              <Nuqta size={16} state={replied || frame.point === i ? "verified" : "claimed"} className="text-firuz-bright" />
+              <StatusDot size={16} state={replied || frame.point === i ? "verified" : "claimed"} className="text-firuz-bright" />
               {point.name}
             </h3>
             <p className="mt-1.5 max-w-[36ch] text-sand">{point.text}</p>

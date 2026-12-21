@@ -20,6 +20,8 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
       expect(await audit(page)).toEqual([]);
 
       await page.getByRole("button", { name: t.solutions.before, exact: true }).click();
+      // Let the text finish fading in before measuring its contrast.
+      await page.waitForTimeout(700);
       expect(await audit(page), "before").toEqual([]);
       await page.getByRole("button", { name: t.why.demo.cut }).click();
       await expect(page.locator("#why").getByRole("status")).toHaveText(t.why.demo.messages.caught);

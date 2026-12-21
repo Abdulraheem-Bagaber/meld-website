@@ -22,7 +22,7 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
       <div className="shell pt-16 pb-6 lg:pt-24">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
           <div>
-            <Wordmark className="h-20 w-auto sm:h-28" />
+            <Wordmark className="h-auto w-[min(100%,20rem)] sm:h-28 sm:w-auto" />
             <p className="type-lead mt-6 text-sand">{brand.tagline[locale]}</p>
           </div>
           {(contact.email || contact.phone || contact.location) && (

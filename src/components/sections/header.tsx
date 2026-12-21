@@ -20,9 +20,9 @@ export function Header({ nav, a11y, locale, brandName }: { nav: Dictionary["nav"
 
   return (
     <header className="sticky top-0 z-40 bg-plaster">
-      <div className="shell flex h-[4.5rem] items-center gap-6">
-        <a href={`/${locale}`} aria-label={`${brandName}, ${a11y.home}`} className="-m-2 p-2">
-          <Wordmark className="h-8 w-auto sm:h-9" />
+      <div className="shell flex h-[4.5rem] items-center gap-3 sm:gap-6">
+        <a href={`/${locale}`} aria-label={`${brandName}, ${a11y.home}`} className="-m-2 shrink-0 p-2">
+          <Wordmark className="h-7 w-auto sm:h-9" />
         </a>
 
         <nav aria-label={a11y.mainNav} className="ms-auto hidden lg:block">
@@ -38,8 +38,9 @@ export function Header({ nav, a11y, locale, brandName }: { nav: Dictionary["nav"
         </nav>
 
         <div className="ms-auto flex items-center gap-1 sm:gap-2 lg:ms-0 lg:gap-3">
-          <LanguageLink locale={locale} label={a11y.switchTo} className="type-small inline-flex min-h-11 items-center px-3" />
-          <ButtonLink href="#contact" variant="dark" className="type-small min-h-11! px-4! py-2! max-[23rem]:hidden sm:px-5! max-sm:[&_svg]:hidden">
+          {/* On the narrowest phones the language link waits in the menu, so the main button always fits. */}
+          <LanguageLink locale={locale} label={a11y.switchTo} className="type-small inline-flex min-h-11 items-center px-3 max-[23rem]:hidden" />
+          <ButtonLink href="#contact" variant="dark" className="type-small min-h-11! whitespace-nowrap px-4! py-2! max-[23rem]:px-3! sm:px-5! max-sm:[&_svg]:hidden">
             {nav.cta}
           </ButtonLink>
           <button

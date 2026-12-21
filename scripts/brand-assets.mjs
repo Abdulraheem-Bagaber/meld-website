@@ -26,8 +26,8 @@ const tile = (box, radius) => {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${size} ${size}"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${radius}" fill="${oud}"/>${shape(mark, plaster, firuz)}</svg>`;
 };
 
-const favicon = tile([-29, -8, 252], 36);
-const appIcon = tile([-73, -52, 340], 0);
+const favicon = tile([-16, 20, 252], 36);
+const appIcon = tile([-60, -24, 340], 0);
 
 /** A one-image .ico that wraps a PNG. */
 const ico = (png, size) => {

@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Nuqta } from "@/components/brand/nuqta";
+import { StatusDot } from "@/components/brand/status-dot";
 
 const base =
   "btn dot-trigger inline-flex min-h-12 items-center justify-center gap-3 rounded-[8px] px-6 py-3 type-strong text-center leading-tight";
@@ -25,7 +25,7 @@ export function ButtonLink({
   return (
     <a className={buttonClass(variant, className)} {...props}>
       {children}
-      <Nuqta size={13} />
+      <StatusDot size={13} />
     </a>
   );
 }

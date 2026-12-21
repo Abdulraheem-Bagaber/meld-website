@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { nuqta, ring } from "@/config/logo";
+import { dot, ring } from "@/config/logo";
 import type { Dictionary, Locale } from "@/content";
 
 const oud = "var(--color-oud)";
@@ -13,8 +13,8 @@ const at = (ms: number) => ({ "--at": `${ms}ms` }) as CSSProperties;
 
 /**
  * One customer message, carried along one line to a finished job. Nine tiles,
- * like a tiled wall. The middle tile is the agent: a ring and two dots. It looks the
- * same in both directions, so the picture can mirror without breaking it.
+ * like a tiled wall. The middle tile is the agent: a ring with a dot at its centre. It looks
+ * the same in both directions, so the picture can mirror without breaking it.
  *
  * The motion is CSS only and plays once. Without it the finished state shows.
  */
@@ -52,10 +52,10 @@ export function Mosaic({ t, locale }: { t: Dictionary["hero"]; locale: Locale })
         <rect x={calendar - 66} y={220} width={132} height={106} rx={8} fill={chalk} />
         <path d={`M${calendar - 66} 244V228a8 8 0 0 1 8-8h116a8 8 0 0 1 8 8v16Z`} fill={oud} />
         {[0, 1, 2, 3].flatMap((c) =>
-          [0, 1].map((r) => <path key={`${c}${r}`} d={nuqta(calendar - 45 + c * 30, 267 + r * 33, 5)} fill={sand} />),
+          [0, 1].map((r) => <path key={`${c}${r}`} d={dot(calendar - 45 + c * 30, 267 + r * 33, 5)} fill={sand} />),
         )}
         <path
-          d={nuqta(calendar + (rtl ? -15 : 15), 300, 16)}
+          d={dot(calendar + (rtl ? -15 : 15), 300, 16)}
           fill={firuz}
           className="visit"
           style={{ ...at(2300), "--from": `${rtl ? 60 : -60}px, -33px` } as CSSProperties}
@@ -66,9 +66,7 @@ export function Mosaic({ t, locale }: { t: Dictionary["hero"]; locale: Locale })
         <path d={ring(300, 312, 48)} fill="none" stroke={oud} strokeWidth={26} />
         <path d={`M${x(500)} 400V460`} stroke={firuz} strokeWidth={26} />
         <path d={line} pathLength={1} fill="none" stroke="var(--color-firuz-bright)" strokeWidth={5} className="signal" style={at(700)} />
-        {[268, 332].map((cx) => (
-          <path key={cx} d={nuqta(cx, 229, 19)} fill={chalk} stroke={chalk} strokeWidth={5} className="settle" style={at(1700)} />
-        ))}
+        <path d={dot(300, 312, 24)} fill={chalk} className="settle" style={at(1700)} />
 
         {/* An order, packed */}
         <rect x={x(100) - 54} y={458} width={108} height={90} rx={4} fill={zafaran} />

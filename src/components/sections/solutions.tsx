@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Nuqta } from "@/components/brand/nuqta";
+import { StatusDot } from "@/components/brand/status-dot";
 import type { Dictionary, Locale } from "@/content";
 import { useInViewOnce } from "@/lib/use-in-view";
 import { SolutionArt } from "./solution-art";
@@ -12,6 +12,22 @@ export function Solutions({ t, locale }: { t: Dictionary["solutions"]; locale: L
   // The server sends the good outcome, so it shows even without JavaScript.
   const [ordered, setOrdered] = useState(true);
   const touched = useRef(false);
+  // Which scene is in view when they swipe on a phone
+  const [shown, setShown] = useState(0);
+  const track = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const list = track.current;
+    if (!list) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setShown(Number((entry.target as HTMLElement).dataset.index));
+      },
+      { root: list, threshold: 0.6 },
+    );
+    list.querySelectorAll("li").forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
   // Off screen, start from the mess. Once it is seen, put it in order.
   useEffect(() => {
@@ -45,7 +61,7 @@ export function Solutions({ t, locale }: { t: Dictionary["solutions"]; locale: L
                 ordered === value ? "bg-oud text-plaster" : "hover:bg-chalk/60"
               }`}
             >
-              <Nuqta size={11} className={ordered === value ? "text-firuz-bright" : "text-firuz-deep"} />
+              <StatusDot size={11} className={ordered === value ? "text-firuz-bright" : "text-firuz-deep"} />
               {value ? t.after : t.before}
             </button>
           ))}
@@ -53,9 +69,10 @@ export function Solutions({ t, locale }: { t: Dictionary["solutions"]; locale: L
       </div>
 
       <div ref={ref} className="mt-12 overflow-hidden bg-firuz-pale lg:mt-16">
-        <ul className="mx-auto grid max-w-[90rem] md:grid-cols-3">
-          {t.items.map((item) => (
-            <li key={item.id} className="pt-8 md:pt-10 lg:pt-12">
+        {/* On phones the scenes sit in a row you swipe through; the line runs on from card to card. */}
+        <ul ref={track} tabIndex={0} aria-label={t.title} className="swipe mx-auto max-w-[90rem] md:grid md:grid-cols-3">
+          {t.items.map((item, i) => (
+            <li key={item.id} data-index={i} className="pt-8 md:pt-10 lg:pt-12">
               <SolutionArt id={item.id} ordered={ordered} rtl={locale === "ar"} />
               <div className="ps-[clamp(1.25rem,4.5vw,4rem)] pe-5 pt-3 pb-8 lg:pb-14">
                 <h3 className="type-heading">{item.name}</h3>
@@ -71,6 +88,11 @@ export function Solutions({ t, locale }: { t: Dictionary["solutions"]; locale: L
             </li>
           ))}
         </ul>
+        <div aria-hidden="true" className="flex justify-center gap-2.5 pb-6 md:hidden">
+          {t.items.map((item, i) => (
+            <StatusDot key={item.id} size={11} state={i === shown ? "verified" : "claimed"} className="text-firuz-deep" />
+          ))}
+        </div>
       </div>
     </section>
   );

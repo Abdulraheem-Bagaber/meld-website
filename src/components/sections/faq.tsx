@@ -1,4 +1,4 @@
-import { Nuqta } from "@/components/brand/nuqta";
+import { StatusDot } from "@/components/brand/status-dot";
 import type { Dictionary } from "@/content";
 
 /** Native disclosure elements: accessible, searchable with Ctrl+F, no JavaScript. */
@@ -11,7 +11,7 @@ export function Faq({ t }: { t: Dictionary["faq"] }) {
           <details key={item.q} className="faq-item border-t border-line last:border-b">
             <summary className="dot-trigger flex min-h-16 list-none items-center justify-between gap-6 py-4">
               <h3 className="type-lead type-strong font-sans">{item.q}</h3>
-              <Nuqta size={18} className="text-firuz-deep" />
+              <StatusDot size={18} className="text-firuz-deep" />
             </summary>
             <p className="max-w-[60ch] pb-6 text-stone">{item.a}</p>
           </details>

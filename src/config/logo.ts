@@ -1,22 +1,16 @@
 /**
- * Logo geometry. Everything is built from two parts: a single line of constant
- * weight, and the nuqta, the slanted dot a reed pen makes. Line ends are cut at
- * the same 30 degree angle as the dot.
+ * Logo and drawing geometry. Everything is built from two parts: a line of
+ * constant weight with square ends, and a round dot that marks what is done.
  */
 
-/** The dot, centred on (cx, cy) with half-diagonal r. */
-export function nuqta(cx: number, cy: number, r: number) {
-  const points = [-105, -15, 75, 165].map((deg) => {
-    const a = (deg * Math.PI) / 180;
-    return `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
-  });
-  return `M${points.join("L")}Z`;
+/** A dot centred on (cx, cy). `r` is its size; the circle is drawn a little smaller so dots and squares weigh the same. */
+export function dot(cx: number, cy: number, r: number) {
+  return ring(cx, cy, Number((r * 0.82).toFixed(1)));
 }
 
-/** A vertical stroke whose top is cut at the pen angle. */
+/** A vertical stroke with a square top. */
 export function tooth(x: number, top: number, bottom: number, w: number) {
-  const drop = w * Math.tan(Math.PI / 6);
-  return `M${x - w / 2} ${bottom}V${top}L${x + w / 2} ${(top + drop).toFixed(1)}V${bottom}Z`;
+  return `M${x - w / 2} ${bottom}V${top}H${x + w / 2}V${bottom}Z`;
 }
 
 /** A ring drawn as a path, starting at its lowest point and running clockwise. */
@@ -35,13 +29,12 @@ export type LogoShape = {
   dots: string[];
 };
 
-/** A horizontal stroke whose end is cut at the pen angle. */
-const bar = (x1: number, x2: number, y: number, w: number) =>
-  `M${x1} ${y - w / 2}H${x2}L${(x2 - w * Math.tan(Math.PI / 6)).toFixed(1)} ${y + w / 2}H${x1}Z`;
+/** A horizontal stroke with square ends. */
+const bar = (x1: number, x2: number, y: number, w: number) => `M${x1} ${y - w / 2}H${x2}V${y + w / 2}H${x1}Z`;
 
-/** MELD. Its M is three teeth under one line, with two dots above. */
+/** MELD, with a full stop in the accent colour. */
 export const wordmark: LogoShape = {
-  viewBox: "30 0 762 250",
+  viewBox: "30 40 830 210",
   stroke: 36,
   lines: ["M48 244V130Q48 98 80 98H216Q248 98 248 130V244", "M148 98V244", "M642 98H706A64 64 0 0 1 706 226H642Z"],
   fills: [
@@ -52,14 +45,14 @@ export const wordmark: LogoShape = {
     tooth(496, 80, 244, 36),
     bar(488, 590, 226, 36),
   ],
-  dots: [nuqta(98, 32, 27), nuqta(198, 32, 27)],
+  dots: [dot(834, 222, 28)],
 };
 
-/** The M on its own. */
+/** M and its full stop. */
 export const mark: LogoShape = {
-  viewBox: "-20 0 236 236",
+  viewBox: "0 0 230 236",
   stroke: 28,
-  lines: ["M36 220V114Q36 86 64 86H130Q158 86 158 114V220", "M97 86V220"],
+  lines: ["M30 220V114Q30 86 58 86H112Q140 86 140 114V220", "M85 86V220"],
   fills: [],
-  dots: [nuqta(66, 34, 23), nuqta(128, 34, 23)],
+  dots: [dot(186, 204, 24)],
 };

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { nuqta } from "@/config/logo";
+import { dot } from "@/config/logo";
 
 const oud = "var(--color-oud)";
 const chalk = "var(--color-chalk)";
@@ -93,10 +93,10 @@ export function SolutionArt({ id, ordered, rtl }: { id: string; ordered: boolean
           <g className="piece" style={place([250, 122, 10], [240, 146, 0])}>
             <rect x={-98} y={-88} width={196} height={176} rx={10} fill={chalk} />
             <path d="M-98 -50V-78a10 10 0 0 1 10-10H88a10 10 0 0 1 10 10v28Z" fill={oud} />
-            {[-60, -20, 20, 60].flatMap((cx) => [-26, 12, 50].map((cy) => <path key={`${cx}${cy}`} d={nuqta(cx, cy, 6)} fill="var(--color-sand)" />))}
+            {[-60, -20, 20, 60].flatMap((cx) => [-26, 12, 50].map((cy) => <path key={`${cx}${cy}`} d={dot(cx, cy, 6)} fill="var(--color-sand)" />))}
           </g>
           {visits.map(([mess, order], i) => (
-            <path key={i} d={nuqta(0, 0, 21)} fill={ordered ? firuz : zafaran} className="piece" style={place(mess, order, i)} />
+            <path key={i} d={dot(0, 0, 21)} fill={ordered ? firuz : zafaran} className="piece" style={place(mess, order, i)} />
           ))}
         </>
       )}
@@ -106,7 +106,7 @@ export function SolutionArt({ id, ordered, rtl }: { id: string; ordered: boolean
           <g key={i} className="piece" style={place(mess, order, i)}>
             <rect x={-50} y={-70} width={100} height={140} rx={8} fill={i === 1 ? zafaran : chalk} />
             <path d="M-28 -40H28M-28 -14H28M-28 12H4" stroke={oud} strokeWidth={9} />
-            <path d={nuqta(25, 43, 14)} fill={firuz} style={{ opacity: ordered ? 1 : 0 }} />
+            <path d={dot(25, 43, 14)} fill={firuz} style={{ opacity: ordered ? 1 : 0 }} />
           </g>
         ))}
     </svg>
@@ -118,7 +118,7 @@ function Bubble({ fill, tail, answered = false }: { fill: string; tail: number; 
     <>
       <path d={`M${84 * tail} -38V50L${50 * tail} 32H${-84 * tail}V-38Z`} fill={fill} stroke={fill} strokeWidth={16} strokeLinejoin="round" />
       <path d="M-58 -15H58M-58 9H16" stroke={oud} strokeWidth={9} style={{ opacity: answered ? 0 : 1 }} />
-      <path d={nuqta(0, -3, 24)} fill={oud} style={{ opacity: answered ? 1 : 0 }} />
+      <path d={dot(0, -3, 24)} fill={oud} style={{ opacity: answered ? 1 : 0 }} />
     </>
   );
 }

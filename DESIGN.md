@@ -4,7 +4,7 @@ Fewer sections, fewer words, stronger visuals, clearer value.
 
 ## The idea
 
-Every picture shows everyday work falling into order along **one line**. The **dot**, borrowed from Arabic letters, marks what is finished.
+Every picture shows everyday work falling into order along **one line**. A round **dot** marks what is finished. The shapes are plain geometry, with no letterforms.
 
 - Hollow dot: open, or not chosen
 - Filled dot: done, or chosen
@@ -50,12 +50,12 @@ Roles: `type-display`, `type-title`, `type-heading`, `type-lead`, `type-strong`,
 - Corners: 8px on controls, 10 to 14px on panels, square on mosaic tiles. No shadows, gradients or glass.
 - `.shell` sets page width and `.section-y` the rhythm. The hero picture and the before-and-after band run to the screen edge.
 - Ground colours mark the sections: plaster, pale turquoise, chalk, oud, plaster, turquoise.
-- `TeethEdge`, from the teeth of س, appears once, above the dark section.
+- Sections meet with straight edges. Line ends are square.
 - No labels above headings, no capitals, no card grids.
 
 ## Arabic
 
-The page mirrors and so do the pictures, through coordinates rather than a flip, so letters, dots and clocks stay correct. The agent is a ring with two dots because it looks the same from both sides.
+The page mirrors and so do the pictures, through coordinates rather than a flip, so text and clocks stay correct. The agent is a ring with a dot at its centre, which looks the same from both sides.
 
 ## Motion
 

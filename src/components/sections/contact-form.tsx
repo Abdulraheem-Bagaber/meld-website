@@ -2,7 +2,7 @@
 
 import { ChevronDown, LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Nuqta } from "@/components/brand/nuqta";
+import { StatusDot } from "@/components/brand/status-dot";
 import { buttonClass } from "@/components/ui/button";
 import type { Dictionary, Locale } from "@/content";
 import { onServiceChosen } from "@/lib/choose-service";
@@ -111,7 +111,7 @@ export function ContactForm({ t, services, locale }: Props) {
   if (status === "sent") {
     return (
       <div ref={notice} tabIndex={-1} className="swap flex min-h-[28rem] flex-col justify-center outline-none">
-        <Nuqta size={56} state="verified" className="text-firuz" />
+        <StatusDot size={56} state="verified" className="text-firuz" />
         <h3 className="type-heading mt-6">{t.success.title}</h3>
         <p className="mt-2 break-words text-stone">
           {t.success.text.replace("{name}", values.name.trim()).replace("{email}", values.email.trim())}
@@ -245,7 +245,7 @@ export function ContactForm({ t, services, locale }: Props) {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button type="submit" aria-disabled={sending} className={buttonClass("dark", "max-sm:w-full aria-disabled:cursor-progress")}>
           {sending ? t.sending : t.submit}
-          {sending ? <LoaderCircle size={16} aria-hidden="true" className="animate-spin [animation-duration:700ms]" /> : <Nuqta size={13} />}
+          {sending ? <LoaderCircle size={16} aria-hidden="true" className="animate-spin [animation-duration:700ms]" /> : <StatusDot size={13} />}
         </button>
         <p className="type-small max-w-[34ch] text-stone">{t.privacy}</p>
       </div>

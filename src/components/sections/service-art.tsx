@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { nuqta, ring, tooth } from "@/config/logo";
+import { dot, ring, tooth } from "@/config/logo";
 
 const oud = "var(--color-oud)";
 const chalk = "var(--color-chalk)";
@@ -15,7 +15,7 @@ const art: Record<string, { field: string; drawing: ReactNode }> = {
       <>
         <path d={ring(54, 52, 27)} fill="none" stroke={oud} strokeWidth={12} />
         <path d="M74 72L102 100" stroke={oud} strokeWidth={12} />
-        <path d={nuqta(54, 52, 11)} fill={oud} />
+        <path d={dot(54, 52, 11)} fill={oud} />
       </>
     ),
   },
@@ -25,8 +25,8 @@ const art: Record<string, { field: string; drawing: ReactNode }> = {
     drawing: (
       <>
         <path d="M30 34H90V96L72 80H30Z" fill={firuz} stroke={firuz} strokeWidth={10} strokeLinejoin="round" />
-        <path d={nuqta(47, 57, 8)} fill={oud} />
-        <path d={nuqta(73, 57, 8)} fill={oud} />
+        <path d={dot(47, 57, 8)} fill={oud} />
+        <path d={dot(73, 57, 8)} fill={oud} />
       </>
     ),
   },
@@ -45,8 +45,8 @@ const art: Record<string, { field: string; drawing: ReactNode }> = {
     field: "var(--color-firuz-pale)",
     drawing: (
       <>
-        <path d={nuqta(60, 60, 42)} fill="none" stroke={oud} strokeWidth={10} />
-        <path d={nuqta(60, 60, 21)} fill={firuz} />
+        <path d={dot(60, 60, 42)} fill="none" stroke={oud} strokeWidth={10} />
+        <path d={dot(60, 60, 21)} fill={firuz} />
       </>
     ),
   },
@@ -58,7 +58,7 @@ const art: Record<string, { field: string; drawing: ReactNode }> = {
         <path d={ring(60, 60, 21)} fill="none" stroke={chalk} strokeWidth={11} />
         {Array.from({ length: 8 }, (_, i) => {
           const angle = (i / 8) * Math.PI * 2;
-          return <path key={i} d={nuqta(60 + 43 * Math.cos(angle), 60 + 43 * Math.sin(angle), 7)} fill={i === 7 ? zafaran : firuz} />;
+          return <path key={i} d={dot(60 + 43 * Math.cos(angle), 60 + 43 * Math.sin(angle), 7)} fill={i === 7 ? zafaran : firuz} />;
         })}
       </>
     ),

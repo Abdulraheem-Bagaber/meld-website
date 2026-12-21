@@ -83,7 +83,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
-    background: var(--color-oud); /* overscroll below the dark footer */
+    /* What shows when a phone pulls past either end: light above, the dark footer below */
+    background: linear-gradient(var(--color-plaster) 50%, var(--color-oud) 50%);
   }
 
   body {
@@ -167,6 +168,9 @@
 @utility type-display {
   font-family: var(--font-display);
   font-size: var(--text-display);
+  @media (max-width: 22.5rem) {
+    font-size: 2.0625rem;
+  }
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.028em;
@@ -232,7 +236,9 @@
   width: 100%;
   max-width: 90rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+  /* Clear of the notch when a phone is turned sideways */
+  padding-left: max(clamp(1.25rem, 4.5vw, 4rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(1.25rem, 4.5vw, 4rem), env(safe-area-inset-right, 0px));
 }
 
 @utility section-y {
@@ -240,38 +246,38 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* The nuqta: hollow = claimed, filled = verified                       */
+/* The status dot: hollow = open, filled = done, cross = did not happen   */
 /* ------------------------------------------------------------------ */
-.nuqta {
+.status-dot {
   flex: none;
   overflow: visible;
 }
 
-.nuqta path {
+.status-dot path {
   fill: currentColor;
   fill-opacity: 0;
   stroke: currentColor;
   stroke-width: 6;
-  stroke-linejoin: miter;
   transition: fill-opacity 240ms var(--ease-out);
 }
 
-.nuqta[data-state="verified"] path,
-.faq-item[open] summary .nuqta path,
-.dot-trigger[aria-expanded="true"] .nuqta path:first-child,
-.dot-trigger[aria-pressed="true"] .nuqta path:first-child,
-.dot-trigger[aria-selected="true"] .nuqta path:first-child {
+.status-dot[data-state="verified"] path,
+.faq-item[open] summary .status-dot path,
+.dot-trigger[aria-expanded="true"] .status-dot path:first-child,
+.dot-trigger[aria-pressed="true"] .status-dot path:first-child,
+.dot-trigger[aria-selected="true"] .status-dot path:first-child {
   fill-opacity: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .dot-trigger:hover .nuqta path:first-child {
+  .dot-trigger:hover .status-dot path:first-child {
     fill-opacity: 1;
   }
 }
 
-.nuqta[data-state="failed"] path {
-  stroke-width: 13;
+.status-dot[data-state="failed"] path {
+  stroke-width: 12;
+  stroke-linecap: square;
 }
 
 /* Buttons: press feedback, dot fills on intent */
@@ -304,7 +310,37 @@
 /* Hero: text inside the page margin, picture out to the screen edge    */
 /* ------------------------------------------------------------------ */
 .hero-text {
-  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+  padding-left: max(clamp(1.25rem, 4.5vw, 4rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(1.25rem, 4.5vw, 4rem), env(safe-area-inset-right, 0px));
+}
+
+/* Phones: scenes in a row, one per swipe, the next one peeking in */
+@media (max-width: 47.99rem) {
+  .swipe {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe > li {
+    flex: none;
+    width: 86%;
+    scroll-snap-align: start;
+  }
+
+  .swipe > li:last-child {
+    scroll-snap-align: end;
+  }
+
+  .swipe:focus-visible {
+    outline-offset: -3px;
+  }
 }
 
 @media (min-width: 64rem) {
@@ -583,8 +619,19 @@
 }
 
 /* Once the reply is out, the scissors snip twice: your turn */
-.proof-gap[data-ready="true"] .proof-cut svg {
-  animation: snip 260ms var(--ease-in-out) 900ms 4 alternate;
+@media (prefers-reduced-motion: no-preference) {
+  .proof-gap[data-ready="true"] .proof-cut svg {
+    animation: snip 260ms var(--ease-in-out) 900ms 4 alternate;
+  }
+
+  .proof-system[data-check="checking"] .proof-badge {
+    animation: look 900ms var(--ease-in-out);
+  }
+
+  .proof-badge[data-state="verified"],
+  .proof-badge[data-state="failed"] {
+    animation: land 320ms var(--ease-out);
+  }
 }
 
 @keyframes snip {
@@ -626,15 +673,6 @@
 
 .proof-system[data-check="verified"] {
   outline-color: var(--color-firuz-bright);
-}
-
-.proof-system[data-check="checking"] .proof-badge {
-  animation: look 900ms var(--ease-in-out);
-}
-
-.proof-badge[data-state="verified"],
-.proof-badge[data-state="failed"] {
-  animation: land 320ms var(--ease-out);
 }
 
 @keyframes look {
