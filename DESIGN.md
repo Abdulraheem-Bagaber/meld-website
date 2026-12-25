@@ -12,14 +12,12 @@ Every picture shows everyday work falling into order along **one line**. A round
 
 Pictures are flat, bold and made of things a business owner recognises: a customer, a message, a calendar, a parcel, a sheet of paper. If a picture needs a label to be understood, redraw it.
 
-### The three memorable moments
+### The two moving pictures
 
-1. **Hero mosaic** (`mosaic.tsx`). A customer's message travels one line through the agent to the calendar and comes back as "Done". It plays once, in CSS.
-2. **Before and after** (`solutions.tsx`, `solution-art.tsx`). The same objects go from a tangle to a straight line. It settles once when first seen, then the visitor can switch.
+1. **Hero** (`mosaic.tsx`). Three bands: a customer, the agent, the answer, joined by one line. It plays once, in CSS.
+2. **AI in action** (`solutions.tsx`, `solution-art.tsx`). Scattered objects settle onto a straight line, once, when first seen.
 
-3. **The line you can cut** (`proof-line.tsx`). One request passes through a calendar to a reply. Visitors have one control: cut the line, and the reply waits until the booking is really there. Each moment is one entry in a list of frames. It runs down the page on phones and across it from 1024px. Keep it to one example and one button.
-
-Nothing else on the page performs. Keep it at three.
+Nothing else moves, and there are no demos or switches to learn. Tell each idea once: if a section repeats another, remove it.
 
 ## Colour
 
@@ -34,7 +32,7 @@ Tokens live in `src/app/globals.css`.
 | `firuz` | `#17B3AD` | Work done by AI, the main action, the contact section |
 | `firuz-bright`, `firuz-deep`, `firuz-pale` | `#3FCFC8`, `#00615F`, `#CBE9E6` | Accent on dark, accent text on light, quiet ground |
 | `zafaran` | `#F0B34A` | People and their requests. Pictures only, never text or buttons |
-| `lac`, `lac-bright` | `#A83526`, `#FF9A84` | Errors and "did not happen" only |
+| `lac` | `#A83526` | Errors only |
 
 The pair tells the story: saffron asks, turquoise answers. Never place `firuz` text on a light ground.
 
@@ -48,7 +46,7 @@ Roles: `type-display`, `type-title`, `type-heading`, `type-lead`, `type-strong`,
 ## Shape and layout
 
 - Corners: 8px on controls, 10 to 14px on panels, square on mosaic tiles. No shadows, gradients or glass.
-- `.shell` sets page width and `.section-y` the rhythm. The hero picture and the before-and-after band run to the screen edge.
+- `.shell` sets page width and `.section-y` the rhythm. The hero picture and the AI in action band run to the screen edge.
 - Ground colours mark the sections: plaster, pale turquoise, chalk, oud, plaster, turquoise.
 - Sections meet with straight edges. Line ends are square.
 - No labels above headings, no capitals, no card grids.

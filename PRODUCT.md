@@ -11,7 +11,7 @@
 ## Rules
 
 - **Six sections:** hero, AI in action, services, why MELD, how it works, contact. A four-question FAQ sits before the form. Adding something means removing something.
-- **Under 400 words** per language, not counting navigation, form labels and the FAQ. A test enforces this.
+- **Under 300 words** per language, not counting navigation, form labels and the FAQ. A test enforces this.
 - **Sell outcomes.** Say what the customer gains. Leave out how it is engineered: no CRM, API, prompt, regression or hallucination.
 - **One ask:** "Let's talk" / "خلّنا نتكلم". Use the same words everywhere.
 - **Never claim** customers, partners, certifications, results, years of experience, prices or response times until they are real. Demonstrations are labelled as illustrative.

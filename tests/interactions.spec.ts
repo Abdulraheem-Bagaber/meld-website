@@ -11,7 +11,7 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
 
     test("main navigation reaches every section, clear of the sticky header", async ({ page }) => {
       const nav = page.getByRole("banner").getByRole("navigation");
-      for (const key of ["solutions", "services", "why", "process"] as const) {
+      for (const key of ["solutions", "services", "process"] as const) {
         await nav.getByRole("link", { name: t.nav[key], exact: true }).click();
         await expect(page).toHaveURL(new RegExp(`#${key}$`));
         await expect
@@ -58,43 +58,9 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
       await expect(page.getByLabel(t.contact.form.service)).toHaveValue("unsure");
     });
 
-    test("the work falls into order on its own, and the switch compares", async ({ page }) => {
-      const before = page.getByRole("button", { name: t.solutions.before, exact: true });
-      const after = page.getByRole("button", { name: t.solutions.after, exact: true });
-      await expect(before).toHaveAttribute("aria-pressed", "true");
-      await page.locator("#solutions ul").scrollIntoViewIfNeeded();
-      await page.mouse.wheel(0, 300);
-      await expect(after).toHaveAttribute("aria-pressed", "true");
-      for (const item of t.solutions.items) await expect(page.getByText(item.after)).toBeVisible();
-      await before.click();
-      for (const item of t.solutions.items) {
-        await expect(page.getByText(item.before)).toBeVisible();
-        await expect(page.getByText(item.after)).toBeHidden();
-      }
-      // A visitor's own choice stays.
-      await page.waitForTimeout(1500);
-      await expect(before).toHaveAttribute("aria-pressed", "true");
-    });
-
-    test("cutting the line holds the reply until the work is repaired and checked", async ({ page }) => {
-      const why = page.locator("#why");
-      const status = why.getByRole("status");
-      const { cut: cutLabel, messages, name, label } = t.why.demo;
-      const cut = why.getByRole("button", { name: cutLabel });
-      await expect(why.getByText(label)).toBeVisible();
-      await cut.focus();
-      await page.keyboard.press("Enter");
-      await expect(status).toHaveText(messages.caught);
-      await expect(why.getByText(name, { exact: true })).toHaveCount(0);
-      await expect(status).toHaveText(messages.fixing);
-      await expect(status).toHaveText(messages.done);
-      await expect(why.getByText(name, { exact: true })).toBeVisible();
-      // Cutting again halfway starts over cleanly.
-      await cut.click();
-      await page.waitForTimeout(600);
-      await cut.click();
-      await expect(status).toHaveText(messages.caught);
-      await expect(status).toHaveText(messages.done, { timeout: 8000 });
+    test("the three jobs and the promise are shown", async ({ page }) => {
+      for (const item of t.solutions.items) await expect(page.getByText(item.text)).toBeVisible();
+      for (const point of t.why.points) await expect(page.locator("#why").getByText(point, { exact: true })).toBeVisible();
     });
 
     test("questions open from the keyboard", async ({ page }) => {
@@ -144,7 +110,6 @@ test("reduced motion shows finished states from the start", async ({ page }) => 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
   await expect(page.locator(".mosaic").getByText(en.hero.reply)).toHaveCSS("opacity", "1");
-  await expect(page.getByRole("button", { name: en.solutions.after, exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
@@ -155,7 +120,7 @@ test("the page is complete without JavaScript", async ({ browser }) => {
   for (const level of [1, 2]) {
     for (const heading of await page.getByRole("heading", { level }).all()) await expect(heading).toBeVisible();
   }
-  for (const item of en.solutions.items) await expect(page.getByText(item.after)).toBeVisible();
+  for (const item of en.solutions.items) await expect(page.getByText(item.text)).toBeVisible();
   await context.close();
 });
 
@@ -164,7 +129,7 @@ test("the page stays short", async () => {
     typeof value === "string" ? value.split(/\s+/).length : value && typeof value === "object" ? Object.values(value).reduce((sum: number, v) => sum + words(v), 0) : 0;
   for (const t of [en, ar]) {
     const { title, lead, next } = t.contact;
-    expect(words([t.hero, t.solutions, t.services, t.why, t.process, title, lead, next])).toBeLessThan(400);
+    expect(words([t.hero, t.solutions, t.services, t.why, t.process, title, lead, next])).toBeLessThan(300);
   }
 });
 

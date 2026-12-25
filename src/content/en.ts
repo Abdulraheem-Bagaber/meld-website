@@ -16,7 +16,6 @@ export const en = {
   nav: {
     solutions: "AI in action",
     services: "Services",
-    why: "Why MELD",
     process: "How it works",
     cta: "Let’s talk",
   },
@@ -25,33 +24,27 @@ export const en = {
     title: ["Less manual work.", "More intelligent business."],
     lead: "MELD builds, connects and manages AI agents that take everyday work off your team.",
     secondary: "Explore solutions",
-    picture: "A customer’s message travels along one line to an AI agent, which updates the calendar and replies that the visit is booked.",
+    picture: "A customer’s message travels along one line to an AI agent, which replies that the visit is moved.",
     request: "Can I move my visit to Thursday?",
     reply: "Done. See you Thursday at 4.",
   },
   solutions: {
-    title: "The same work, finally in order.",
-    switchLabel: "Compare",
-    before: "Before",
-    after: "After",
+    title: "What AI can take off your team.",
     items: [
       {
         id: "service",
         name: "Customer service",
-        before: "Customers wait while your team answers the same questions again.",
-        after: "Customers get answers and order updates right away, even after hours.",
+        text: "Customers get answers and order updates right away, even after hours.",
       },
       {
         id: "sales",
         name: "Sales and appointments",
-        before: "Interested buyers go cold waiting for someone to call back.",
-        after: "Every buyer gets a reply, the right questions and a booked appointment.",
+        text: "Every buyer gets a quick reply and a booked appointment.",
       },
       {
         id: "operations",
         name: "Daily operations",
-        before: "People copy the same details from one system to the next.",
-        after: "Requests move between your systems by themselves. Your team steps in when it matters.",
+        text: "Requests move between your systems by themselves.",
       },
     ],
   },
@@ -68,21 +61,6 @@ export const en = {
   },
   why: {
     title: "When AI says “done”, it should be done.",
-    demo: {
-      request: "Book me for Thursday at 4",
-      cut: "Cut the line",
-      day: "Thursday",
-      time: "4:00",
-      empty: "Empty",
-      name: "Khalid",
-      label: "Illustrative example",
-      messages: {
-        checking: "Checking first…",
-        caught: "It didn’t go through. We caught it.",
-        fixing: "Reconnecting and trying again…",
-        done: "Done. See you Thursday at 4.",
-      },
-    },
     points: ["Fits your systems", "Checked, not assumed", "Always looked after"],
   },
   process: {

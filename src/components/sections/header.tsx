@@ -10,7 +10,6 @@ import type { Dictionary, Locale } from "@/content";
 const items = [
   ["solutions", "#solutions"],
   ["services", "#services"],
-  ["why", "#why"],
   ["process", "#process"],
 ] as const;
 

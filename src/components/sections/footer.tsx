@@ -8,10 +8,6 @@ const link = "inline-flex min-h-11 items-center text-sand transition-colors dura
 export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
   const { contact, social, legal } = brand;
   const links: [label: string, href: string][] = [
-    [t.nav.solutions, "#solutions"],
-    [t.nav.services, "#services"],
-    [t.nav.why, "#why"],
-    [t.nav.process, "#process"],
     [t.footer.contact, "#contact"],
     ...social.map((item): [string, string] => [item.label, item.href]),
     ...legal.map((item): [string, string] => [item.label[locale], item.href]),
