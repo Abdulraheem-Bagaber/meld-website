@@ -17,7 +17,7 @@ Pictures are flat, bold and made of things a business owner recognises: a custom
 1. **Hero mosaic** (`mosaic.tsx`). A customer's message travels one line through the agent to the calendar and comes back as "Done". It plays once, in CSS.
 2. **Before and after** (`solutions.tsx`, `solution-art.tsx`). The same objects go from a tangle to a straight line. It settles once when first seen, then the visitor can switch.
 
-3. **The line you can cut** (`proof-line.tsx`). Visitors send a request through to a business system, then cut the line and watch the reply wait until the work is checked. Each moment is one entry in a list of frames, so the story can be changed without touching the drawing. It runs down the page on phones and across it from 1280px.
+3. **The line you can cut** (`proof-line.tsx`). One request passes through a calendar to a reply. Visitors have one control: cut the line, and the reply waits until the booking is really there. Each moment is one entry in a list of frames. It runs down the page on phones and across it from 1024px. Keep it to one example and one button.
 
 Nothing else on the page performs. Keep it at three.
 

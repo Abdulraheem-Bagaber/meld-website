@@ -9,15 +9,7 @@ export function Contact({ t, services, locale }: { t: Dictionary["contact"]; ser
         <div>
           <h2 className="type-title">{t.title}</h2>
           <p className="type-lead mt-6 max-w-[30rem]">{t.lead}</p>
-          <h3 className="type-strong mt-10 lg:mt-14">{t.nextTitle}</h3>
-          <ol className="mt-3 space-y-2">
-            {t.next.map((step, i) => (
-              <li key={step} className="flex gap-3">
-                <span className="type-strong w-5 shrink-0 tabular-nums">{i + 1}.</span>
-                <span className="text-pretty">{step}</span>
-              </li>
-            ))}
-          </ol>
+          <p className="mt-4 max-w-[30rem]">{t.next}</p>
           {brand.contact.email && (
             <p className="mt-8">
               {t.emailUs}{" "}

@@ -76,38 +76,25 @@ for (const [locale, t] of [["en", en], ["ar", ar]] as const) {
       await expect(before).toHaveAttribute("aria-pressed", "true");
     });
 
-    test("the line carries each request through to a checked reply", async ({ page }) => {
-      const why = page.locator("#why");
-      for (const item of t.why.demo.scenarios) {
-        const request = why.getByRole("button", { name: item.request, exact: true });
-        await request.click();
-        await expect(request).toHaveAttribute("aria-pressed", "true");
-        await expect(why.getByText(t.why.demo.waiting)).toBeVisible();
-        await expect(why.getByText(item.reply)).toBeVisible();
-        await expect(why.getByText(item.after, { exact: true })).toBeVisible();
-      }
-      await expect(why.getByText(t.why.demo.label)).toBeVisible();
-    });
-
     test("cutting the line holds the reply until the work is repaired and checked", async ({ page }) => {
       const why = page.locator("#why");
       const status = why.getByRole("status");
-      const { reply } = t.why.demo.scenarios[0];
-      const cut = why.getByRole("button", { name: t.why.demo.cut });
+      const { cut: cutLabel, messages, name, label } = t.why.demo;
+      const cut = why.getByRole("button", { name: cutLabel });
+      await expect(why.getByText(label)).toBeVisible();
       await cut.focus();
       await page.keyboard.press("Enter");
-      await expect(status).toHaveText(t.why.demo.messages.caught);
-      await expect(why.getByText(reply)).toHaveCount(0);
-      await expect(status).toHaveText(t.why.demo.messages.fixing);
-      await expect(why.getByText(reply)).toBeVisible();
-      await expect(status).toHaveText(t.why.demo.messages.done);
-      // Choosing something else halfway starts cleanly.
+      await expect(status).toHaveText(messages.caught);
+      await expect(why.getByText(name, { exact: true })).toHaveCount(0);
+      await expect(status).toHaveText(messages.fixing);
+      await expect(status).toHaveText(messages.done);
+      await expect(why.getByText(name, { exact: true })).toBeVisible();
+      // Cutting again halfway starts over cleanly.
       await cut.click();
       await page.waitForTimeout(600);
-      await why.getByRole("button", { name: t.why.demo.scenarios[1].request, exact: true }).click();
-      await expect(why.getByText(t.why.demo.scenarios[1].reply)).toBeVisible();
-      await page.waitForTimeout(2500);
-      await expect(status).toHaveText(t.why.demo.messages.done);
+      await cut.click();
+      await expect(status).toHaveText(messages.caught);
+      await expect(status).toHaveText(messages.done, { timeout: 8000 });
     });
 
     test("questions open from the keyboard", async ({ page }) => {
@@ -176,8 +163,8 @@ test("the page stays short", async () => {
   const words = (value: unknown): number =>
     typeof value === "string" ? value.split(/\s+/).length : value && typeof value === "object" ? Object.values(value).reduce((sum: number, v) => sum + words(v), 0) : 0;
   for (const t of [en, ar]) {
-    const { title, lead, nextTitle, next } = t.contact;
-    expect(words([t.hero, t.solutions, t.services, t.why, t.process, title, lead, nextTitle, next])).toBeLessThan(550);
+    const { title, lead, next } = t.contact;
+    expect(words([t.hero, t.solutions, t.services, t.why, t.process, title, lead, next])).toBeLessThan(400);
   }
 });
 

@@ -36,8 +36,6 @@ for (const locale of ["en", "ar"] as const) {
           small: interactive.filter((el) => { const r = el.getBoundingClientRect(); return r.height < 24 || r.width < 24; }).map(name),
           clipped: [...document.querySelectorAll("h1, h2, h3, h4, p, button, a, label, dt, dd")]
             .filter((el) => visible(el) && !el.matches(".sr-only, .sr-only *") && !el.closest("[aria-hidden=true]"))
-            // These carry decorative branches that reach out of the button on purpose.
-            .filter((el) => !el.matches(".proof-request"))
             .filter((el) => el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).display !== "inline")
             .map(name),
         };
